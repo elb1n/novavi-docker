@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: novavi-deployment
+  labels:
+    app: novavi
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: novavi
+  template:
+    metadata:
+      labels:
+        app: novavi
+    spec:
+      containers:
+        - name: novavi
+          image: your-dockerhub-username/novavi:1.0
+          ports:
+            - containerPort: 3000
+          imagePullPolicy: IfNotPresent
